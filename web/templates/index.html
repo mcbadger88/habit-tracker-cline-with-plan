@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Habit Tracker</h1>
+            <div class="dashboard-stats" id="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-habits">0</div>
+                    <div class="stat-label">Total Habits</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completed-today">0</div>
+                    <div class="stat-label">Completed Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-streak">0</div>
+                    <div class="stat-label">Total Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completion-rate">0%</div>
+                    <div class="stat-label">Completion Rate</div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="add-habit-section">
+                <h2>Add New Habit</h2>
+                <form id="add-habit-form" class="habit-form">
+                    <div class="form-group">
+                        <label for="habit-name">Habit Name:</label>
+                        <input type="text" id="habit-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-description">Description:</label>
+                        <textarea id="habit-description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-category">Category:</label>
+                        <select id="habit-category" name="category_id" required>
+                            <option value="">Select a category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-target">Weekly Target:</label>
+                        <input type="number" id="habit-target" name="weekly_target" min="1" max="7" value="7" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Habit</button>
+                </form>
+            </section>
+
+            <section class="habits-section">
+                <h2>My Habits</h2>
+                <div id="habits-container" class="habits-grid">
+                    <!-- Habits will be loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for habit details -->
+    <div id="habit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-habit-name">Habit Details</h2>
+            <div id="modal-habit-stats" class="habit-stats">
+                <!-- Stats will be loaded here -->
+            </div>
+            <div class="modal-actions">
+                <button id="edit-habit-btn" class="btn btn-secondary">Edit</button>
+                <button id="delete-habit-btn" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for editing habit -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Habit</h2>
+            <form id="edit-habit-form" class="habit-form">
+                <div class="form-group">
+                    <label for="edit-habit-name">Habit Name:</label>
+                    <input type="text" id="edit-habit-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-habit-description">Description:</label>
+                    <textarea id="edit-habit-description" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-habit-category">Category:</label>
+                    <select id="edit-habit-category" name="category_id" required>
+                        <option value="">Select a category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-habit-target">Weekly Target:</label>
+                    <input type="number" id="edit-habit-target" name="weekly_target" min="1" max="7" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Update Habit</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('edit-modal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
